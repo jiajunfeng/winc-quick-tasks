@@ -1,0 +1,78 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "jiajunfeng.quick-tasks",
+  "name": "Quick Tasks",
+  "version": "1.0.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "description": "Quick Open task picker with fuzzy search, MRU sorting, and dependsOn execution backed by .winc/run.json.",
+  "categories": ["tools"],
+  "permissions": ["process"],
+  "requires": [
+    {
+      "program": "python3",
+      "message": "Python 3 is required to run Quick Tasks.",
+      "url": "https://www.python.org/downloads/"
+    }
+  ],
+  "contributes": {
+    "pickerProviders": [
+      {
+        "id": "tasks",
+        "title": "Run Task",
+        "trigger": "task ",
+        "mode": "load",
+        "command": {
+          "command": "python3",
+          "args": ["${plugin:dir}/tasks.py", "list"],
+          "cwd": "${project:root}",
+          "shell": false
+        },
+        "accept": {
+          "command": "python3",
+          "args": ["${plugin:dir}/tasks.py", "run", "${picker:value}"],
+          "cwd": "${project:root}",
+          "shell": false,
+          "in": "terminal",
+          "save": "all"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "id": "build",
+        "title": "Run Build Task",
+        "command": "python3",
+        "args": ["${plugin:dir}/tasks.py", "build"],
+        "cwd": "${project:root}",
+        "shell": false,
+        "in": "terminal",
+        "save": "all"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "cmd+shift+r",
+        "command": "picker:jiajunfeng.quick-tasks.tasks",
+        "platforms": ["macos"]
+      },
+      {
+        "key": "cmd+shift+b",
+        "command": "build",
+        "platforms": ["macos"]
+      },
+      {
+        "key": "ctrl+shift+r",
+        "command": "picker:jiajunfeng.quick-tasks.tasks",
+        "platforms": ["linux", "windows"]
+      },
+      {
+        "key": "ctrl+shift+b",
+        "command": "build",
+        "platforms": ["linux", "windows"]
+      }
+    ]
+  }
+}
